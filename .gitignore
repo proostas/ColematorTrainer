@@ -1,0 +1,57 @@
+# Build directories
+build/
+*build-*/
+out/
+cmake-build-*/
+
+# CMake generated files (in case of accidental in-source builds)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+Makefile
+
+# CMake user presets (local machine paths/settings)
+CMakeUserPresets.json
+
+# Qt generated files
+*.moc
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+*_autogen/
+*.qm
+*.qmlc
+*.jsc
+*.qmlls.ini
+*_qmlcache.qrc
+*_plugin_import.cpp
+target_wrapper.*
+
+# Qt Creator & IDE files
+CMakeLists.txt.user*
+*.creator.user*
+*.autosave
+.vscode/
+.idea/
+
+# Compiled binaries and libraries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.app
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
