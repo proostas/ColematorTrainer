@@ -56,6 +56,16 @@ Model::Model()
             Key{"Б", "б"}, Key{"М", "м"}, Key{"П", "п"}, Key{"Г", "г"}, Key{"Ж", "ж"}, Key{"Щ", "щ"},
          Key{"DEL", "", false}, Key{"BSPC", "", false}, Key{"RET", "", false},
             Key{"TAB", "", false}, Key{" ", "", false}, Key{"ESC", "", false}
+        },
+        {
+         Key{}, Key{"[/{", "q"}, Key{"7/(", "w"}, Key{"8/*", "f"}, Key{"9/)", "p"}, Key{"]/}", "b"},
+            Key{"C^B", "j"}, Key{",", "l"}, Key{"SPC", "u"}, Key{".", "y"}, Key{"ESC", "'"}, Key{},
+         Key{}, Key{";/:", "a"}, Key{"4/^", "r"}, Key{"5/%", "s"}, Key{"6/$", "t"}, Key{"=/+", "g"},
+            Key{"BSPC", "m"}, Key{"CTRL", "n"}, Key{"SHFT", "e"}, Key{"ALT", "i"}, Key{"META", "o"}, Key{},
+         Key{}, Key{"`/~", "z"}, Key{"1/!", "x"}, Key{"2/@", "c"}, Key{"3/#", "d"}, Key{"\\/|", "v"},
+            Key{}, Key{}, Key{"RET", ","}, Key{}, Key{"/", "/"}, Key{},
+         Key{"./,", ""}, Key{"0/&", "\u007F"}, Key{"-/_", "\r"},
+            Key{}, Key{}, Key{}
         }
     }},
     currentLanguageIndex{-1},

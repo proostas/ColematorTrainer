@@ -42,6 +42,11 @@
           <string>Russian</string>
          </property>
         </item>
+        <item>
+         <property name="text">
+          <string>Number</string>
+         </property>
+        </item>
        </widget>
       </item>
       <item>
@@ -1274,9 +1279,6 @@
         <property name="text">
          <string>Start</string>
         </property>
-        <property name="shortcut">
-         <string>Meta+S</string>
-        </property>
        </widget>
       </item>
       <item>
@@ -1302,7 +1304,7 @@
      <x>0</x>
      <y>0</y>
      <width>781</width>
-     <height>24</height>
+     <height>22</height>
     </rect>
    </property>
   </widget>

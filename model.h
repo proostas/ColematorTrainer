@@ -34,7 +34,7 @@ struct Model
     void discloseCurrentKey();
     void start();
 
-    std::array<std::array<Key, 42>, 2> data;
+    std::array<std::array<Key, 42>, 3> data;
     int currentLanguageIndex;
     int currentKeyIndex;
     std::vector<int> available;
