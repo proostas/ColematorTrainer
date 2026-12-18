@@ -96,7 +96,17 @@ Model::Model()
             Key{}, Key{}, Key{"RET", ","}, Key{}, Key{"/", "/"}, Key{},
          Key{",/.", ""}, Key{"&/0", "\u007F"}, Key{"_/-", "\r"},
             Key{}, Key{}, Key{}
-        }
+        },
+        { // Mouse layer (the keyboard must be switched to Russian layer to practice)
+         Key{"REDO1", "ё"}, Key{"ESC", "ц"}, Key{"CUT", "ь"}, Key{"COPY", "я"}, Key{"PASTE", ","}, Key{"UNDO", "."},
+            Key{"SC_UP", "з"}, Key{"SC_LT", "в"}, Key{"MV_UP", "к"}, Key{"SC_RT", "д"}, Key{"ALL", "ч"}, Key{},
+         Key{"REDO2", "Ь"}, Key{"GUI", "у"}, Key{"ALT", "и"}, Key{"SHFT", "е"}, Key{"CTRL", "о"}, Key{"FAST", "а"},
+            Key{"SC_DN", "л"}, Key{"MV_LT", "н"}, Key{"MV_DN", "т"}, Key{"MV_RT", "с"}, Key{"DEL", "р"}, Key{},
+         Key{}, Key{}, Key{}, Key{}, Key{}, Key{"SLOW", "ю"},
+            Key{"BSPC", "б"}, Key{"SPC", "м"}, Key{"RET", "п"}, Key{"MB4", "г"}, Key{"MB5", "ж"}, Key{},
+         Key{}, Key{}, Key{},
+            Key{"RCLK", "\t"}, Key{"LCLK", " "}, Key{"MCLK", "\u001B"}
+        },
     }},
     currentLanguageIndex{-1},
     currentKeyIndex{-1},
@@ -140,6 +150,18 @@ void Model::reset()
     std::mt19937 g(rd());
 
     std::shuffle(available.begin(), available.end(), g);
+}
+
+QString Model::requiredPhysicalLayout(Language language)
+{
+    switch (language) {
+    case English:
+    case Number:
+    case Symbol:
+        return "English";
+    default:
+        return "Russian";
+    }
 }
 
 Key Model::key(int index) const

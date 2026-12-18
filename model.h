@@ -30,9 +30,18 @@ struct Key
 
 struct Model
 {
+    enum Language {
+        English,
+        Russian,
+        Number,
+        Symbol,
+        Mouse
+    };
+
     Model();
     void setCurrentLanguageIndex(int language);
     void reset();
+    static QString requiredPhysicalLayout(Language language);
 
     Key key(int index) const;
     Key currentKey() const;
@@ -42,7 +51,7 @@ struct Model
     void discloseCurrentKey();
     void start();
 
-    std::array<std::array<Key, 42>, 4> data;
+    std::array<std::array<Key, 42>, 5> data;
     int currentLanguageIndex;
     int currentKeyIndex;
     std::vector<int> available;

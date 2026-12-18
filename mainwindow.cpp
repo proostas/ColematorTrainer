@@ -18,10 +18,21 @@ MainWindow::MainWindow(QWidget *parent)
         ui->th1, ui->th2, ui->th3, ui->th4, ui->th5, ui->th6
     }};
 
+    ui->statusbar->showMessage(QString{"Switch to %1 layout to practice"}
+        .arg(Model::requiredPhysicalLayout(
+            static_cast<Model::Language>(ui->language->currentIndex()))
+        ),
+        5000
+    );
+
     m_model.setCurrentLanguageIndex(ui->language->currentIndex());
     reset();
 
     connect(ui->language, &QComboBox::activated, this, [this](int index){
+        ui->statusbar->showMessage(QString{"Switch to %1 layout to practice"}
+            .arg(Model::requiredPhysicalLayout(static_cast<Model::Language>(index))),
+            5000
+        );
         m_model.setCurrentLanguageIndex(index);
         reset();
     });
@@ -48,7 +59,7 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
 
     auto currentKey = m_model.currentKey();
 
-    if (m_model.isRunning() && event->key() == Qt::Key_Space) {
+    if (m_model.isRunning() && event->modifiers() & Qt::ShiftModifier && event->key() == Qt::Key_Escape) {
         m_map[m_model.currentKeyIndex]->setText(currentKey.symbol);
         m_map[m_model.currentKeyIndex]->setStyleSheet(Key::styleSheet(Key::Incorrect));
         next();
