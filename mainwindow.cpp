@@ -1,6 +1,8 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include <QKeyEvent>
+#include <QStandardPaths>
+#include <QDir>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -29,7 +31,7 @@ MainWindow::MainWindow(QWidget *parent)
         5000
     );
 
-    m_model.setCurrentLanguageIndex(ui->language->currentIndex());
+    m_model.setCurrentLanguageIndex(static_cast<Model::Language>(ui->language->currentIndex()));
     reset();
 
     connect(ui->language, &QComboBox::activated, this, [this](int index){
@@ -37,7 +39,7 @@ MainWindow::MainWindow(QWidget *parent)
             .arg(Model::requiredPhysicalLayout(static_cast<Model::Language>(index))),
             5000
         );
-        m_model.setCurrentLanguageIndex(index);
+        m_model.setCurrentLanguageIndex(static_cast<Model::Language>(index));
         reset();
     });
 
@@ -47,6 +49,17 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::fixUp()
+{
+    QString path = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    qDebug() << path;
+
+    QDir dir(path);
+    if (!dir.exists()) {
+        dir.mkpath(".");
+    }
 }
 
 void MainWindow::keyPressEvent(QKeyEvent *event)

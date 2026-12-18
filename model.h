@@ -1,10 +1,12 @@
 #ifndef MODEL_H
 #define MODEL_H
 
+#include <QObject>
 #include <QString>
 #include <array>
 #include <vector>
 #include <QElapsedTimer>
+#include <QMetaEnum>
 
 struct Key
 {
@@ -28,18 +30,22 @@ struct Key
     bool correct;
 };
 
-struct Model
+class Model : public QObject
 {
+    Q_OBJECT
+public:
     enum Language {
+        UnknownLanguage = -1,
         English,
         Russian,
         Number,
         Symbol,
         Mouse
     };
+    Q_ENUM(Language)
 
     Model();
-    void setCurrentLanguageIndex(int language);
+    void setCurrentLanguageIndex(Language language);
     void reset();
     static QString requiredPhysicalLayout(Language language);
 
@@ -53,8 +59,11 @@ struct Model
     void start();
     bool flipTheAnswer(int index);
 
+    int countMistakes() const;
+    void logResults();
+
     std::array<std::array<Key, 42>, 5> data;
-    int currentLanguageIndex;
+    Language currentLanguageIndex;
     int currentKeyIndex;
     std::vector<int> available;
     QElapsedTimer timer;

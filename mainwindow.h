@@ -23,6 +23,8 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+    static void fixUp();
+
 protected:
     void keyPressEvent(QKeyEvent *event) override;
 

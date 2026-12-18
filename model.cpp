@@ -2,6 +2,10 @@
 #include <algorithm>
 #include <random>
 #include <QDebug>
+#include <QStandardPaths>
+#include <QFile>
+#include <QTextStream>
+#include <QDateTime>
 
 Key::Key()
     : symbol{},
@@ -109,7 +113,7 @@ Model::Model()
             Key{"RCLK", "\t"}, Key{"LCLK", " "}, Key{"MCLK", "\u001B"}
         },
     }},
-    currentLanguageIndex{-1},
+    currentLanguageIndex{UnknownLanguage},
     currentKeyIndex{-1},
     available{},
     timer{},
@@ -118,12 +122,12 @@ Model::Model()
     available.reserve(42);
 }
 
-void Model::setCurrentLanguageIndex(int language)
+void Model::setCurrentLanguageIndex(Language language)
 {
     if (currentLanguageIndex == language)
         return;
 
-    if (currentLanguageIndex != -1) {
+    if (currentLanguageIndex != UnknownLanguage) {
         for (Key &k : data[currentLanguageIndex]) {
             k.reset();
         }
@@ -192,6 +196,7 @@ int Model::advance()
         available.pop_back();
     } else {
         elapsedMs = timer.elapsed();
+        logResults();
         currentKeyIndex = -1;
     }
     return currentKeyIndex;
@@ -219,5 +224,38 @@ bool Model::flipTheAnswer(int index)
 
     data[currentLanguageIndex][index].correct = !data[currentLanguageIndex][index].correct;
     return true;
+}
+
+int Model::countMistakes() const
+{
+    int counter{};
+    for (Key const &k : data[currentLanguageIndex]) {
+        if (k.tested && !k.correct) {
+            counter++;
+        }
+    }
+
+    return counter;
+}
+
+void Model::logResults()
+{
+    QString path = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    if (path.isEmpty())
+        return;
+
+    QFile file{QString{"%1/progress.log"}.arg(path)};
+    if (!file.open(QIODeviceBase::WriteOnly|QIODeviceBase::Append|QIODevice::Text))
+    {
+        return;
+    }
+
+    QTextStream output{&file};
+    output << QString{"%1\t%2\t%3\t%4\t%5\n"}
+        .arg(QDateTime::currentDateTime().toString(Qt::ISODateWithMs))
+        .arg(static_cast<int>(currentLanguageIndex))
+        .arg(QVariant::fromValue(currentLanguageIndex).toString())
+        .arg(elapsedMs)
+        .arg(countMistakes());
 }
 
