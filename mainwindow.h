@@ -5,6 +5,7 @@
 #include <array>
 
 #include "model.h"
+#include "keylabel.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -31,8 +32,11 @@ private:
     void next();
 
 private:
+    void onKeyLabelDoubleClicked();
+
+private:
     Ui::MainWindow *ui;
-    std::array<QLabel*, 42> m_map;
+    std::array<KeyLabel*, 42> m_map;
     Model m_model;
     int m_current;
 };

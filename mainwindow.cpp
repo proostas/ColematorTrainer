@@ -18,6 +18,10 @@ MainWindow::MainWindow(QWidget *parent)
         ui->th1, ui->th2, ui->th3, ui->th4, ui->th5, ui->th6
     }};
 
+    for (auto vk : m_map) {
+        connect(vk, &KeyLabel::doubleClicked, this, &MainWindow::onKeyLabelDoubleClicked);
+    }
+
     ui->statusbar->showMessage(QString{"Switch to %1 layout to practice"}
         .arg(Model::requiredPhysicalLayout(
             static_cast<Model::Language>(ui->language->currentIndex()))
@@ -60,6 +64,7 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
     auto currentKey = m_model.currentKey();
 
     if (m_model.isRunning() && event->modifiers() & Qt::ShiftModifier && event->key() == Qt::Key_Escape) {
+        m_model.discloseCurrentKey();
         m_map[m_model.currentKeyIndex]->setText(currentKey.symbol);
         m_map[m_model.currentKeyIndex]->setStyleSheet(Key::styleSheet(Key::Incorrect));
         next();
@@ -71,6 +76,7 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
             return;
         } else {
             m_map[m_model.currentKeyIndex]->setStyleSheet(Key::styleSheet(Key::Correct));
+            m_model.approveCurrentKey();
             next();
             return;
         }
@@ -112,5 +118,17 @@ void MainWindow::next()
         m_map[currentKey]->setStyleSheet(Key::styleSheet(Key::Tested));
     } else {
         ui->statusbar->showMessage(QString("Finished in %1 secs").arg(m_model.elapsedMs/1000.0), 10000);
+    }
+}
+
+void MainWindow::onKeyLabelDoubleClicked()
+{
+    auto it = std::find(m_map.begin(), m_map.end(), sender());
+    if (it == m_map.end())
+        return;
+
+    auto index = static_cast<int>(std::distance(m_map.begin(), it));
+    if (m_model.flipTheAnswer(index)) {
+        (*it)->setStyleSheet(Key::styleSheet(m_model.key(index).correct ? Key::Correct : Key::Incorrect));
     }
 }

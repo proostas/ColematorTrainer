@@ -49,7 +49,9 @@ struct Model
     bool isRunning() const;
     int advance();
     void discloseCurrentKey();
+    void approveCurrentKey();
     void start();
+    bool flipTheAnswer(int index);
 
     std::array<std::array<Key, 42>, 5> data;
     int currentLanguageIndex;

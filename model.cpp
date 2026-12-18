@@ -1,6 +1,7 @@
 #include "model.h"
 #include <algorithm>
 #include <random>
+#include <QDebug>
 
 Key::Key()
     : symbol{},
@@ -201,8 +202,22 @@ void Model::discloseCurrentKey()
     data[currentLanguageIndex][currentKeyIndex].disclosed = true;
 }
 
+void Model::approveCurrentKey()
+{
+    data[currentLanguageIndex][currentKeyIndex].correct = true;
+}
+
 void Model::start()
 {
     timer.start();
+}
+
+bool Model::flipTheAnswer(int index)
+{
+    if (!data[currentLanguageIndex][index].disclosed)
+        return false;
+
+    data[currentLanguageIndex][index].correct = !data[currentLanguageIndex][index].correct;
+    return true;
 }
 

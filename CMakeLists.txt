@@ -12,6 +12,11 @@ qt_add_executable(ColematorTrainer
     mainwindow.h
     mainwindow.ui
     model.h model.cpp
+    keylabel.h keylabel.cpp
+)
+
+target_include_directories(ColematorTrainer PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
 target_link_libraries(ColematorTrainer
