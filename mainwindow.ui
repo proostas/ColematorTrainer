@@ -47,6 +47,11 @@
           <string>Number</string>
          </property>
         </item>
+        <item>
+         <property name="text">
+          <string>Symbol</string>
+         </property>
+        </item>
        </widget>
       </item>
       <item>
