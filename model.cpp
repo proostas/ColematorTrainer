@@ -83,7 +83,7 @@ void Model::setCurrentLanguageIndex(int language)
         return;
 
     if (currentLanguageIndex != -1) {
-        for (Key k : data[currentLanguageIndex]) {
+        for (Key &k : data[currentLanguageIndex]) {
             k.reset();
         }
     }
@@ -98,7 +98,7 @@ void Model::reset()
     available.clear();
 
     int i{};
-    for (Key k : data[currentLanguageIndex]) {
+    for (Key &k : data[currentLanguageIndex]) {
         k.reset();
         if (k.tested) {
             available.push_back(i);
