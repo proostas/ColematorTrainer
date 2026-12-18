@@ -50,9 +50,7 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
 
     if (m_model.isRunning() && event->key() == Qt::Key_Space) {
         m_map[m_model.currentKeyIndex]->setText(currentKey.symbol);
-        m_map[m_model.currentKeyIndex]->setStyleSheet(
-            Key::defaultStyleSheet()+"background-color: rgb(204, 82, 82);"
-        );
+        m_map[m_model.currentKeyIndex]->setStyleSheet(Key::styleSheet(Key::Incorrect));
         next();
         return;
     } else if (m_model.isRunning() && currentKey.checkSymbol == event->text()) {
@@ -61,9 +59,7 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
             m_model.discloseCurrentKey();
             return;
         } else {
-            m_map[m_model.currentKeyIndex]->setStyleSheet(
-                Key::defaultStyleSheet()+"background-color: rgb(72, 148, 106);"
-            );
+            m_map[m_model.currentKeyIndex]->setStyleSheet(Key::styleSheet(Key::Correct));
             next();
             return;
         }
@@ -81,14 +77,10 @@ void MainWindow::reset()
         auto k = m_model.key(i);
         vk->setText(k.symbol);
         if (k.used) {
-            vk->setStyleSheet(
-                Key::defaultStyleSheet()+"background-color: rgb(142, 142, 147);"
-            );
+            vk->setStyleSheet(Key::styleSheet(Key::Used));
             vk->setText(k.tested ? "" : k.symbol);
         } else {
-            vk->setStyleSheet(
-                Key::defaultStyleSheet()+"background-color: rgb(100, 100, 100);"
-            );
+            vk->setStyleSheet(Key::styleSheet(Key::Unused));
             vk->setText("");
         }
         i++;
@@ -106,9 +98,7 @@ void MainWindow::next()
 {
     auto currentKey = m_model.advance();
     if (currentKey != -1) {
-        m_map[currentKey]->setStyleSheet(
-            Key::defaultStyleSheet()+"background-color: rgb(78, 132, 196);"
-        );
+        m_map[currentKey]->setStyleSheet(Key::styleSheet(Key::Tested));
     } else {
         ui->statusbar->showMessage(QString("Finished in %1 secs").arg(m_model.elapsedMs/1000.0), 10000);
     }

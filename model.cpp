@@ -24,9 +24,29 @@ Key::Key(QString symbol, QString checkSymbol, bool tested = true)
 
 }
 
-QString Key::defaultStyleSheet()
+QString Key::styleSheet(StyleType type)
 {
-    return QString("color: rgb(255, 255, 255);");
+    QString styleString{"color: rgb(255, 255, 255);"};
+
+    switch (type) {
+    case Unused:
+        styleString += "background-color: rgb(100, 100, 100);";
+        break;
+    case Used:
+        styleString += "background-color: rgb(142, 142, 147);";
+        break;
+    case Tested:
+        styleString += "background-color: rgb(78, 132, 196);";
+        break;
+    case Correct:
+        styleString += "background-color: rgb(72, 148, 106);";
+        break;
+    case Incorrect:
+        styleString += "background-color: rgb(204, 82, 82);";
+        break;
+    }
+
+    return styleString;
 }
 
 void Key::reset()

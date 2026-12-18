@@ -8,9 +8,17 @@
 
 struct Key
 {
+    enum StyleType {
+        Unused,
+        Used,
+        Tested,
+        Correct,
+        Incorrect
+    };
+
     Key();
     Key(QString symbol, QString checkSymbol, bool tested);
-    static QString defaultStyleSheet();
+    static QString styleSheet(StyleType type);
     void reset();
     QString symbol;
     QString checkSymbol;
