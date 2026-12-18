@@ -3,6 +3,9 @@
 #include <QKeyEvent>
 #include <QStandardPaths>
 #include <QDir>
+#include <QDesktopServices>
+#include <QUrl>
+#include <QFileInfo>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -44,6 +47,17 @@ MainWindow::MainWindow(QWidget *parent)
     });
 
     connect(ui->startButton, &QPushButton::clicked, this, &MainWindow::start);
+
+    connect(ui->actionQuit, &QAction::triggered, qApp, &QApplication::quit);
+    connect(ui->actionShowLog, &QAction::triggered, this, []{
+        QString path = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+        QFileInfo fileInfo{path + "/progress.log"};
+        if (!fileInfo.exists() || !fileInfo.isFile())
+            return;
+
+        QUrl fileUrl = QUrl::fromLocalFile(fileInfo.absoluteFilePath());
+        QDesktopServices::openUrl(fileUrl);
+    });
 }
 
 MainWindow::~MainWindow()
