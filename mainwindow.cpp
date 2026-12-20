@@ -55,7 +55,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->actionQuit, &QAction::triggered, qApp, &QApplication::quit);
     connect(ui->actionShowLog, &QAction::triggered, this, []{
         QString path = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-        QFileInfo fileInfo{path + "/progress.log"};
+        QFileInfo fileInfo{path + "/sessions.log"};
         if (!fileInfo.exists() || !fileInfo.isFile())
             return;
 
