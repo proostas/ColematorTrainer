@@ -170,6 +170,11 @@ QString Model::requiredPhysicalLayout(Language language)
     }
 }
 
+QString Model::languageName(Language languageIndex)
+{
+    return QVariant::fromValue(languageIndex).toString();
+}
+
 Key Model::key(int index) const
 {
     return data[currentLanguageIndex][index];

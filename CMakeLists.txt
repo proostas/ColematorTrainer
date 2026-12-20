@@ -14,6 +14,8 @@ qt_add_executable(ColematorTrainer
     model.h model.cpp
     keylabel.h keylabel.cpp
     storage.h storage.cpp
+    sessionsmodel.h sessionsmodel.cpp
+    sessionsdialog.h sessionsdialog.cpp
 )
 
 target_include_directories(ColematorTrainer PRIVATE

@@ -6,6 +6,7 @@
 #include <QDesktopServices>
 #include <QUrl>
 #include <QFileInfo>
+#include "sessionsdialog.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -61,6 +62,10 @@ MainWindow::MainWindow(QWidget *parent)
 
         QUrl fileUrl = QUrl::fromLocalFile(fileInfo.absoluteFilePath());
         QDesktopServices::openUrl(fileUrl);
+    });
+    connect(ui->actionShowSessions, &QAction::triggered, this, [this]{
+        SessionsDialog dialog(m_storage.allSessions(), this);
+        dialog.exec();
     });
 }
 

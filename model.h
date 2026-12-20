@@ -48,6 +48,7 @@ public:
     void setCurrentLanguageIndex(Language language);
     void reset();
     static QString requiredPhysicalLayout(Language language);
+    static QString languageName(Language language);
 
     Key key(int index) const;
     Key currentKey() const;
