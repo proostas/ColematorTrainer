@@ -44,7 +44,7 @@ public:
     };
     Q_ENUM(Language)
 
-    Model();
+    Model(QObject *parent = nullptr);
     void setCurrentLanguageIndex(Language language);
     void reset();
     static QString requiredPhysicalLayout(Language language);
@@ -59,7 +59,7 @@ public:
     void start();
     bool flipTheAnswer(int index);
 
-    int countMistakes() const;
+    std::pair<int, QStringList> countMistakes() const;
     void logResults();
 
     std::array<std::array<Key, 42>, 5> data;

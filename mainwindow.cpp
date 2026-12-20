@@ -10,8 +10,12 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
+    , m_model{this}
+    , m_storage{QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)+"/local.db"}
 {
     ui->setupUi(this);
+
+    m_storageAvailable = m_storage.openDatabase() && m_storage.createTables();
 
     m_map = {{
         ui->r1c1, ui->r1c2, ui->r1c3, ui->r1c4, ui->r1c5, ui->r1c6,
@@ -144,6 +148,14 @@ void MainWindow::next()
     if (currentKey != -1) {
         m_map[currentKey]->setStyleSheet(Key::styleSheet(Key::Tested));
     } else {
+        auto mistakes = m_model.countMistakes();
+        m_storage.logSession(
+            QDateTime::currentDateTime(),
+            m_model.currentLanguageIndex,
+            m_model.elapsedMs,
+            mistakes.first,
+            mistakes.second
+        );
         ui->statusbar->showMessage(QString("Finished in %1 secs").arg(m_model.elapsedMs/1000.0), 10000);
     }
 }

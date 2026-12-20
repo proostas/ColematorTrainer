@@ -60,8 +60,9 @@ void Key::reset()
     correct = false;
 }
 
-Model::Model()
-    : data{{
+Model::Model(QObject *parent)
+    : QObject{parent},
+      data{{
         {
          Key{}, Key{"Q", "q"}, Key{"W", "w"}, Key{"F", "f"}, Key{"P", "p"}, Key{"B", "b"},
             Key{"J", "j"}, Key{"L", "l"}, Key{"U", "u"}, Key{"Y", "y"}, Key{"'", "'"}, Key{},
@@ -226,16 +227,18 @@ bool Model::flipTheAnswer(int index)
     return true;
 }
 
-int Model::countMistakes() const
+std::pair<int, QStringList> Model::countMistakes() const
 {
     int counter{};
+    QStringList wrongSymbols{};
     for (Key const &k : data[currentLanguageIndex]) {
         if (k.tested && !k.correct) {
+            wrongSymbols.append(k.symbol);
             counter++;
         }
     }
 
-    return counter;
+    return {counter, wrongSymbols};
 }
 
 void Model::logResults()
@@ -244,7 +247,7 @@ void Model::logResults()
     if (path.isEmpty())
         return;
 
-    QFile file{QString{"%1/progress.log"}.arg(path)};
+    QFile file{QString{"%1/sessions.log"}.arg(path)};
     if (!file.open(QIODeviceBase::WriteOnly|QIODeviceBase::Append|QIODevice::Text))
     {
         return;
@@ -256,6 +259,6 @@ void Model::logResults()
         .arg(static_cast<int>(currentLanguageIndex))
         .arg(QVariant::fromValue(currentLanguageIndex).toString())
         .arg(elapsedMs)
-        .arg(countMistakes());
+        .arg(countMistakes().first);
 }
 

@@ -6,6 +6,7 @@
 
 #include "model.h"
 #include "keylabel.h"
+#include "storage.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -40,6 +41,7 @@ private:
     Ui::MainWindow *ui;
     std::array<KeyLabel*, 42> m_map;
     Model m_model;
-    int m_current;
+    Storage m_storage;
+    bool m_storageAvailable;
 };
 #endif // MAINWINDOW_H
