@@ -191,12 +191,12 @@ QString MainWindow::formatLastPracticed(QDateTime const &past) const
 
     auto const minutes = seconds / 60;
     if (minutes < 60)
-        return QString{"%1 minute(s) ago"}.arg(minutes);
+        return QString{"%1 minute%2 ago"}.arg(minutes).arg(minutes == 1 ? "" : "s");
 
     auto const hours = minutes / 60;
     if (hours < 24)
-        return QString{"%1 hour(s) ago"}.arg(hours);
+        return QString{"%1 hour%2 ago"}.arg(hours).arg(hours == 1 ? "" : "s");
 
     auto const days = hours / 24;
-    return QString{"%1 day(s) ago"}.arg(days);
+    return QString{"%1 day%2 ago"}.arg(days).arg(days == 1 ? "" : "s");
 }
