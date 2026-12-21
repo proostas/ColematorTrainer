@@ -114,7 +114,7 @@ Model::Model(QObject *parent)
             Key{"RCLK", "\t"}, Key{"LCLK", " "}, Key{"MCLK", "\u001B"}
         },
     }},
-    currentLanguageIndex{UnknownLanguage},
+    currentLayerIndex{UnknownLayer},
     currentKeyIndex{-1},
     available{},
     timer{},
@@ -123,18 +123,18 @@ Model::Model(QObject *parent)
     available.reserve(42);
 }
 
-void Model::setCurrentLanguageIndex(Language language)
+void Model::setCurrentLayerIndex(Layer layer)
 {
-    if (currentLanguageIndex == language)
+    if (currentLayerIndex == layer)
         return;
 
-    if (currentLanguageIndex != UnknownLanguage) {
-        for (Key &k : data[currentLanguageIndex]) {
+    if (currentLayerIndex != UnknownLayer) {
+        for (Key &k : data[currentLayerIndex]) {
             k.reset();
         }
     }
-
-    currentLanguageIndex = language;
+    
+    currentLayerIndex = layer;
     reset();
 }
 
@@ -144,7 +144,7 @@ void Model::reset()
     available.clear();
 
     int i{};
-    for (Key &k : data[currentLanguageIndex]) {
+    for (Key &k : data[currentLayerIndex]) {
         k.reset();
         if (k.tested) {
             available.push_back(i);
@@ -158,9 +158,9 @@ void Model::reset()
     std::shuffle(available.begin(), available.end(), g);
 }
 
-QString Model::requiredPhysicalLayout(Language language)
+QString Model::requiredPhysicalLayout(Layer layer)
 {
-    switch (language) {
+    switch (layer) {
     case English:
     case Number:
     case Symbol:
@@ -170,19 +170,19 @@ QString Model::requiredPhysicalLayout(Language language)
     }
 }
 
-QString Model::languageName(Language languageIndex)
+QString Model::layerName(Layer layer)
 {
-    return QVariant::fromValue(languageIndex).toString();
+    return QVariant::fromValue(layer).toString();
 }
 
 Key Model::key(int index) const
 {
-    return data[currentLanguageIndex][index];
+    return data[currentLayerIndex][index];
 }
 
 Key Model::currentKey() const
 {
-    return data[currentLanguageIndex][currentKeyIndex];
+    return data[currentLayerIndex][currentKeyIndex];
 }
 
 bool Model::hasNext() const
@@ -210,12 +210,12 @@ int Model::advance()
 
 void Model::discloseCurrentKey()
 {
-    data[currentLanguageIndex][currentKeyIndex].disclosed = true;
+    data[currentLayerIndex][currentKeyIndex].disclosed = true;
 }
 
 void Model::approveCurrentKey()
 {
-    data[currentLanguageIndex][currentKeyIndex].correct = true;
+    data[currentLayerIndex][currentKeyIndex].correct = true;
 }
 
 void Model::start()
@@ -225,10 +225,10 @@ void Model::start()
 
 bool Model::flipTheAnswer(int index)
 {
-    if (!data[currentLanguageIndex][index].disclosed)
+    if (!data[currentLayerIndex][index].disclosed)
         return false;
 
-    data[currentLanguageIndex][index].correct = !data[currentLanguageIndex][index].correct;
+    data[currentLayerIndex][index].correct = !data[currentLayerIndex][index].correct;
     return true;
 }
 
@@ -236,7 +236,7 @@ std::pair<int, QStringList> Model::countMistakes() const
 {
     int counter{};
     QStringList wrongSymbols{};
-    for (Key const &k : data[currentLanguageIndex]) {
+    for (Key const &k : data[currentLayerIndex]) {
         if (k.tested && !k.correct) {
             wrongSymbols.append(k.symbol);
             counter++;
@@ -261,8 +261,8 @@ void Model::logResults()
     QTextStream output{&file};
     output << QString{"%1\t%2\t%3\t%4\t%5\n"}
         .arg(QDateTime::currentDateTime().toString(Qt::ISODateWithMs))
-        .arg(static_cast<int>(currentLanguageIndex))
-        .arg(QVariant::fromValue(currentLanguageIndex).toString())
+        .arg(static_cast<int>(currentLayerIndex))
+        .arg(QVariant::fromValue(currentLayerIndex).toString())
         .arg(elapsedMs)
         .arg(countMistakes().first);
 }

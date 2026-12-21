@@ -26,8 +26,8 @@ QVariant SessionsModel::data(const QModelIndex &index, int role) const
     switch (static_cast<SessionsColumn>(index.column())) {
     case SessionsColumn::Timestamp:
         return session.timestamp;
-    case SessionsColumn::Language:
-        return Model::languageName(static_cast<Model::Language>(session.languageIndex));
+    case SessionsColumn::Layer:
+        return Model::layerName(static_cast<Model::Layer>(session.layerIndex));
     case SessionsColumn::Elapsed:
         return session.elapsedMs/1000.0;
     case SessionsColumn::Mistakes:
@@ -47,8 +47,8 @@ QVariant SessionsModel::headerData(int section, Qt::Orientation orientation, int
     switch (static_cast<SessionsColumn>(section)) {
     case SessionsColumn::Timestamp:
         return QStringLiteral("Timestamp");
-    case SessionsColumn::Language:
-        return QStringLiteral("Language");
+    case SessionsColumn::Layer:
+        return QStringLiteral("Layer");
     case SessionsColumn::Elapsed:
         return QStringLiteral("Elapsed");
     case SessionsColumn::Mistakes:

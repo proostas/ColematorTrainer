@@ -34,20 +34,20 @@ MainWindow::MainWindow(QWidget *parent)
 
     ui->statusbar->showMessage(QString{"Switch to %1 layout to practice"}
         .arg(Model::requiredPhysicalLayout(
-            static_cast<Model::Language>(ui->language->currentIndex()))
+            static_cast<Model::Layer>(ui->layer->currentIndex()))
         ),
         5000
     );
 
-    m_model.setCurrentLanguageIndex(static_cast<Model::Language>(ui->language->currentIndex()));
+    m_model.setCurrentLayerIndex(static_cast<Model::Layer>(ui->layer->currentIndex()));
     reset();
 
-    connect(ui->language, &QComboBox::activated, this, [this](int index){
+    connect(ui->layer, &QComboBox::activated, this, [this](int index){
         ui->statusbar->showMessage(QString{"Switch to %1 layout to practice"}
-            .arg(Model::requiredPhysicalLayout(static_cast<Model::Language>(index))),
+            .arg(Model::requiredPhysicalLayout(static_cast<Model::Layer>(index))),
             5000
         );
-        m_model.setCurrentLanguageIndex(static_cast<Model::Language>(index));
+        m_model.setCurrentLayerIndex(static_cast<Model::Layer>(index));
         reset();
     });
 
@@ -156,7 +156,7 @@ void MainWindow::next()
         auto mistakes = m_model.countMistakes();
         m_storage.logSession(
             QDateTime::currentDateTime(),
-            m_model.currentLanguageIndex,
+            m_model.currentLayerIndex,
             m_model.elapsedMs,
             mistakes.first,
             mistakes.second

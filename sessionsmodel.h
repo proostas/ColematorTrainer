@@ -8,7 +8,7 @@
 
 enum class SessionsColumn {
     Timestamp,
-    Language,
+    Layer,
     Elapsed,
     Mistakes,
     WrongSymbols

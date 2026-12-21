@@ -34,21 +34,21 @@ class Model : public QObject
 {
     Q_OBJECT
 public:
-    enum Language {
-        UnknownLanguage = -1,
+    enum Layer {
+        UnknownLayer = -1,
         English,
         Russian,
         Number,
         Symbol,
         Mouse
     };
-    Q_ENUM(Language)
+    Q_ENUM(Layer)
 
     Model(QObject *parent = nullptr);
-    void setCurrentLanguageIndex(Language language);
+    void setCurrentLayerIndex(Layer layer);
     void reset();
-    static QString requiredPhysicalLayout(Language language);
-    static QString languageName(Language language);
+    static QString requiredPhysicalLayout(Layer layer);
+    static QString layerName(Layer layer);
 
     Key key(int index) const;
     Key currentKey() const;
@@ -64,7 +64,7 @@ public:
     void logResults();
 
     std::array<std::array<Key, 42>, 5> data;
-    Language currentLanguageIndex;
+    Layer currentLayerIndex;
     int currentKeyIndex;
     std::vector<int> available;
     QElapsedTimer timer;

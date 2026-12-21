@@ -8,7 +8,7 @@ struct Session
 {
     int id = -1;
     QDateTime timestamp;
-    int languageIndex;
+    int layerIndex;
     qint64 elapsedMs;
     int mistakes;
     QStringList wrongSymbols;
@@ -23,7 +23,7 @@ public:
     bool openDatabase();
     bool createTables();
     bool logSession(QDateTime const &timestamp,
-                    int languageIndex,
+                    int layerIndex,
                     qint64 elapsedMs, int mistakes,
                     QStringList const &wrongSymbols);
 
