@@ -59,6 +59,10 @@ bool Storage::createTables()
         qWarning() << "Failed to create sessions.layer_index index:" << query.lastError().text();
         return false;
     }
+    sql = R"(
+        CREATE INDEX IF NOT EXISTS idx_sessions_layer_index_timestamp
+        ON sessions (layer_index, timestamp DESC)
+    )";
     return true;
 }
 
@@ -94,6 +98,23 @@ bool Storage::logSession(const QDateTime &timestamp,
         return false;
     }
     return true;
+}
+
+QDateTime Storage::lastPracticed(int layerIndex)
+{
+    QSqlQuery query(m_db);
+    query.prepare("SELECT MAX(timestamp) FROM sessions WHERE layer_index = :layer_index");
+    query.bindValue(":layer_index", layerIndex);
+    if (!query.exec()) {
+        qWarning() << "Failed to get last practiced timestamp:" << query.lastError().text();
+        return QDateTime{};
+    }
+    if (!query.next()) {
+        return QDateTime{};
+    }
+
+    auto timestamp = query.value(0).toLongLong();
+    return timestamp ? QDateTime::fromMSecsSinceEpoch(timestamp) : QDateTime{};
 }
 
 std::vector<Session> Storage::allSessions()

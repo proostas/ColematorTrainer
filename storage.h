@@ -26,6 +26,7 @@ public:
                     int layerIndex,
                     qint64 elapsedMs, int mistakes,
                     QStringList const &wrongSymbols);
+    QDateTime lastPracticed(int layerIndex);
 
     std::vector<Session> allSessions();
 private:

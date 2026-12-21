@@ -36,6 +36,8 @@ private:
 
 private:
     void onKeyLabelDoubleClicked();
+    void showLayerStatusBarInfo(int layer);
+    QString formatLastPracticed(const QDateTime &past) const;
 
 private:
     Ui::MainWindow *ui;

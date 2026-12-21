@@ -32,21 +32,13 @@ MainWindow::MainWindow(QWidget *parent)
         connect(vk, &KeyLabel::doubleClicked, this, &MainWindow::onKeyLabelDoubleClicked);
     }
 
-    ui->statusbar->showMessage(QString{"Switch to %1 layout to practice"}
-        .arg(Model::requiredPhysicalLayout(
-            static_cast<Model::Layer>(ui->layer->currentIndex()))
-        ),
-        5000
-    );
+    showLayerStatusBarInfo(ui->layer->currentIndex());
 
     m_model.setCurrentLayerIndex(static_cast<Model::Layer>(ui->layer->currentIndex()));
     reset();
 
     connect(ui->layer, &QComboBox::activated, this, [this](int index){
-        ui->statusbar->showMessage(QString{"Switch to %1 layout to practice"}
-            .arg(Model::requiredPhysicalLayout(static_cast<Model::Layer>(index))),
-            5000
-        );
+        showLayerStatusBarInfo(index);
         m_model.setCurrentLayerIndex(static_cast<Model::Layer>(index));
         reset();
     });
@@ -175,4 +167,36 @@ void MainWindow::onKeyLabelDoubleClicked()
     if (m_model.flipTheAnswer(index)) {
         (*it)->setStyleSheet(Key::styleSheet(m_model.key(index).correct ? Key::Correct : Key::Incorrect));
     }
+}
+
+void MainWindow::showLayerStatusBarInfo(int layer)
+{
+    ui->statusbar->showMessage(QString{"Last practiced %1, switch to %2 layout to practice"}
+        .arg(formatLastPracticed(m_storage.lastPracticed(layer)))
+        .arg(Model::requiredPhysicalLayout(static_cast<Model::Layer>(layer))),
+        5000
+    );
+}
+
+QString MainWindow::formatLastPracticed(QDateTime const &past) const
+{
+    if (past.isNull())
+        return "never";
+
+    auto const now = QDateTime::currentDateTime();
+
+    auto const seconds = past.secsTo(now);
+    if (seconds < 60)
+        return "just now";
+
+    auto const minutes = seconds / 60;
+    if (minutes < 60)
+        return QString{"%1 minute(s) ago"}.arg(minutes);
+
+    auto const hours = minutes / 60;
+    if (hours < 24)
+        return QString{"%1 hour(s) ago"}.arg(hours);
+
+    auto const days = hours / 24;
+    return QString{"%1 day(s) ago"}.arg(days);
 }
