@@ -123,6 +123,16 @@ Model::Model(QObject *parent)
          Key{}, Key{"BSPC", "\u007F"}, Key{"RET", "\r"},
             Key{}, Key{}, Key{"(O)", "", false}
         },
+        { // Function2
+         Key{}, Key{"F24", "q"}, Key{"F17", "w"}, Key{"F18", "f"}, Key{"F19", "p"}, Key{},
+            Key{}, Key{}, Key{"(O)", "u", false}, Key{}, Key{}, Key{},
+         Key{}, Key{"F23", "a"}, Key{"F14", "r"}, Key{"F15", "s"}, Key{"F16", "t"}, Key{},
+            Key{}, Key{"CTRL", "n"}, Key{"SHFT", "e"}, Key{"ALT", "i"}, Key{"GUI", "o"}, Key{},
+         Key{}, Key{"F20", "z"}, Key{"F21", "x"}, Key{"F22", "c"}, Key{"F13", "d"}, Key{},
+            Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
+         Key{}, Key{}, Key{},
+            Key{}, Key{}, Key{"(O)", "", false}
+        },
         { // Mouse layer (the keyboard must be switched to Russian layer to practice)
          Key{"REDO1", "ё"}, Key{"ESC", "ц"}, Key{"CUT", "ь"}, Key{"COPY", "я"}, Key{"PASTE", ","}, Key{"UNDO", "."},
             Key{"SC_UP", "з"}, Key{"SC_LT", "в"}, Key{"MV_UP", "к"}, Key{"SC_RT", "д"}, Key{"ALL", "ч"}, Key{},
@@ -185,6 +195,8 @@ QString Model::requiredPhysicalLayout(Layer layer)
     case Navigation:
     case Number:
     case Symbol:
+    case Function:
+    case Function2:
         return "English";
     default:
         return "Russian";
