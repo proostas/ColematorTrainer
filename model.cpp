@@ -113,6 +113,16 @@ Model::Model(QObject *parent)
          Key{",/.", ""}, Key{"&/0", "\u007F"}, Key{"_/-", "\r"},
             Key{}, Key{}, Key{}
         },
+        { // Function
+         Key{}, Key{"F12", "q"}, Key{"F7", "w"}, Key{"F8", "f"}, Key{"F9", "p"}, Key{"PSCR", "b"},
+            Key{}, Key{}, Key{"FN2", "u"}, Key{}, Key{"ESC", "'"}, Key{},
+         Key{}, Key{"F11", "a"}, Key{"F4", "r"}, Key{"F5", "s"}, Key{"F6", "t"}, Key{"SLCK", "g"},
+            Key{}, Key{"CTRL", "n"}, Key{"SHFT", "e"}, Key{"ALT", "i"}, Key{"GUI", "o"}, Key{},
+         Key{}, Key{"F10", "z"}, Key{"F1", "x"}, Key{"F2", "c"}, Key{"F3", "d"}, Key{"PAUS", "v"},
+            Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
+         Key{}, Key{"BSPC", "\u007F"}, Key{"RET", "\r"},
+            Key{}, Key{}, Key{"(O)", "", false}
+        },
         { // Mouse layer (the keyboard must be switched to Russian layer to practice)
          Key{"REDO1", "ё"}, Key{"ESC", "ц"}, Key{"CUT", "ь"}, Key{"COPY", "я"}, Key{"PASTE", ","}, Key{"UNDO", "."},
             Key{"SC_UP", "з"}, Key{"SC_LT", "в"}, Key{"MV_UP", "к"}, Key{"SC_RT", "д"}, Key{"ALL", "ч"}, Key{},

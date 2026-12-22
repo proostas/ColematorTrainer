@@ -59,6 +59,11 @@
         </item>
         <item>
          <property name="text">
+          <string>Function</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
           <string>Mouse</string>
          </property>
         </item>
