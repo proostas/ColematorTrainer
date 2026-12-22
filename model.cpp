@@ -90,7 +90,7 @@ Model::Model(QObject *parent)
             Key{"PG_DN", "m"}, Key{"LEFT", "n"}, Key{"DOWN", "e"}, Key{"RIGHT", "i"}, Key{"DEL", "o"}, Key{},
          Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
             Key{}, Key{"CWRD", "h"}, Key{"RET", ","}, Key{"MENU", "."}, Key{}, Key{},
-         Key{}, Key{"(0)", "", false}, Key{},
+         Key{}, Key{"(O)", "", false}, Key{},
             Key{"TAB", "", false}, Key{" ", "", false}, Key{}
         },
         { // Number
@@ -101,7 +101,7 @@ Model::Model(QObject *parent)
          Key{}, Key{"`/~", "z"}, Key{"1/!", "x"}, Key{"2/@", "c"}, Key{"3/#", "d"}, Key{"\\/|", "v"},
             Key{}, Key{}, Key{"RET", ","}, Key{}, Key{"/", "/"}, Key{},
          Key{"./,", ""}, Key{"0/&", "\u007F"}, Key{"-/_", "\r"},
-            Key{}, Key{}, Key{}
+            Key{}, Key{"(O)", "", false}, Key{}
         },
         { // Symbol
          Key{}, Key{"{/[", "q"}, Key{"(/7", "w"}, Key{"*/8", "f"}, Key{")/9", "p"}, Key{"}/]", "b"},
@@ -111,7 +111,7 @@ Model::Model(QObject *parent)
          Key{}, Key{"~/`", "z"}, Key{"!/1", "x"}, Key{"@/2", "c"}, Key{"#/3", "d"}, Key{"|/\\", "v"},
             Key{}, Key{}, Key{"RET", ","}, Key{}, Key{"/", "/"}, Key{},
          Key{",/.", ""}, Key{"&/0", "\u007F"}, Key{"_/-", "\r"},
-            Key{}, Key{}, Key{}
+            Key{"(O)", "", false}, Key{}, Key{}
         },
         { // Function
          Key{}, Key{"F12", "q"}, Key{"F7", "w"}, Key{"F8", "f"}, Key{"F9", "p"}, Key{"PSCR", "b"},
@@ -140,7 +140,7 @@ Model::Model(QObject *parent)
             Key{"SC_DN", "л"}, Key{"MV_LT", "н"}, Key{"MV_DN", "т"}, Key{"MV_RT", "с"}, Key{"DEL", "р"}, Key{},
          Key{}, Key{}, Key{}, Key{}, Key{}, Key{"SLOW", "ю"},
             Key{"BSPC", "б"}, Key{"SPC", "м"}, Key{"RET", "п"}, Key{"MB4", "г"}, Key{"MB5", "ж"}, Key{},
-         Key{}, Key{}, Key{},
+         Key{}, Key{}, Key{"(O)", "", false},
             Key{"RCLK", "\t"}, Key{"LCLK", " "}, Key{"MCLK", "\u001B"}
         },
     }},
