@@ -38,6 +38,7 @@ public:
         UnknownLayer = -1,
         English,
         Russian,
+        Navigation,
         Number,
         Symbol,
         Mouse
@@ -63,7 +64,7 @@ public:
     std::pair<int, QStringList> countMistakes() const;
     void logResults();
 
-    std::array<std::array<Key, 42>, 5> data;
+    std::array<std::array<Key, 42>, 6> data;
     Layer currentLayerIndex;
     int currentKeyIndex;
     std::vector<int> available;

@@ -63,7 +63,7 @@ void Key::reset()
 Model::Model(QObject *parent)
     : QObject{parent},
       data{{
-        {
+        { // English
          Key{}, Key{"Q", "q"}, Key{"W", "w"}, Key{"F", "f"}, Key{"P", "p"}, Key{"B", "b"},
             Key{"J", "j"}, Key{"L", "l"}, Key{"U", "u"}, Key{"Y", "y"}, Key{"'", "'"}, Key{},
          Key{}, Key{"A", "a"}, Key{"R", "r"}, Key{"S", "s"}, Key{"T", "t"}, Key{"G", "g"},
@@ -73,7 +73,7 @@ Model::Model(QObject *parent)
          Key{"DEL", "", false}, Key{"BSPC", "", false}, Key{"RET", "", false},
             Key{"TAB", "", false}, Key{" ", "", false}, Key{"ESC", "", false}
         },
-        {
+        { // Russian
          Key{"Ë", "ё"}, Key{"Ц", "ц"}, Key{"ь/ъ", "ь"}, Key{"Я", "я"}, Key{",/?", ","}, Key{"./!", "."},
             Key{"З", "з"}, Key{"В", "в"}, Key{"К", "к"}, Key{"Д", "д"}, Key{"Ч", "ч"}, Key{"Ш", "ш"},
          Key{"Ь/Ъ", "Ь"}, Key{"У", "у"}, Key{"И", "и"}, Key{"Е", "е"}, Key{"О", "о"}, Key{"А", "а"},
@@ -83,7 +83,17 @@ Model::Model(QObject *parent)
          Key{"DEL", "", false}, Key{"BSPC", "", false}, Key{"RET", "", false},
             Key{"TAB", "", false}, Key{" ", "", false}, Key{"ESC", "", false}
         },
-        {
+        { // Navigation
+         Key{}, Key{"ESC", "q"}, Key{"CAPS", "w"}, Key{"LANG", "f"}, Key{}, Key{"C^B", "b"},
+            Key{"PG_UP", "j"}, Key{"HOME", "l"}, Key{"UP", "u"}, Key{"END", "y"}, Key{"INS", "'"}, Key{},
+         Key{}, Key{"GUI", "a"}, Key{"ALT", "r"}, Key{"SHFT", "s"}, Key{"CTRL", "t"}, Key{"BTN", "g"},
+            Key{"PG_DN", "m"}, Key{"LEFT", "n"}, Key{"DOWN", "e"}, Key{"RIGHT", "i"}, Key{"DEL", "o"}, Key{},
+         Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
+            Key{}, Key{"CWRD", "h"}, Key{"RET", ","}, Key{"MENU", "."}, Key{}, Key{},
+         Key{}, Key{"(0)", "", false}, Key{},
+            Key{"TAB", "", false}, Key{" ", "", false}, Key{}
+        },
+        { // Number
          Key{}, Key{"[/{", "q"}, Key{"7/(", "w"}, Key{"8/*", "f"}, Key{"9/)", "p"}, Key{"]/}", "b"},
             Key{"C^B", "j"}, Key{",", "l"}, Key{"SPC", "u"}, Key{".", "y"}, Key{"ESC", "'"}, Key{},
          Key{}, Key{";/:", "a"}, Key{"4/^", "r"}, Key{"5/%", "s"}, Key{"6/$", "t"}, Key{"=/+", "g"},
@@ -93,7 +103,7 @@ Model::Model(QObject *parent)
          Key{"./,", ""}, Key{"0/&", "\u007F"}, Key{"-/_", "\r"},
             Key{}, Key{}, Key{}
         },
-        {
+        { // Symbol
          Key{}, Key{"{/[", "q"}, Key{"(/7", "w"}, Key{"*/8", "f"}, Key{")/9", "p"}, Key{"}/]", "b"},
             Key{"C^B", "j"}, Key{",", "l"}, Key{"SPC", "u"}, Key{".", "y"}, Key{"ESC", "'"}, Key{},
          Key{}, Key{":/;", "a"}, Key{"^/4", "r"}, Key{"%/5", "s"}, Key{"$/6", "t"}, Key{"+/=", "g"},
@@ -162,6 +172,7 @@ QString Model::requiredPhysicalLayout(Layer layer)
 {
     switch (layer) {
     case English:
+    case Navigation:
     case Number:
     case Symbol:
         return "English";
