@@ -70,8 +70,8 @@ Model::Model(QObject *parent)
             Key{"M", "m"}, Key{"N", "n"}, Key{"E", "e"}, Key{"I", "i"}, Key{"O", "o"}, Key{},
          Key{}, Key{"Z", "z"}, Key{"X", "x"}, Key{"C", "c"}, Key{"D", "d"}, Key{"V", "v"},
             Key{"K", "k"}, Key{"H", "h"}, Key{",", ","}, Key{".", "."}, Key{"/", "/"}, Key{},
-         Key{"DEL", "", false}, Key{"BSPC", "", false}, Key{"RET", "", false},
-            Key{"TAB", "", false}, Key{" ", "", false}, Key{"ESC", "", false}
+         Key{"DEL", ""}, Key{"BSPC", "\u007F"}, Key{"RET", "\r"},
+            Key{"TAB", "\t"}, Key{"SPC", " "}, Key{"ESC", "\u001B"}
         },
         { // Russian
          Key{"Ë", "ё"}, Key{"Ц", "ц"}, Key{"ь/ъ", "ь"}, Key{"Я", "я"}, Key{",/?", ","}, Key{"./!", "."},
@@ -80,8 +80,8 @@ Model::Model(QObject *parent)
             Key{"Л", "л"}, Key{"Н", "н"}, Key{"Т", "т"}, Key{"С", "с"}, Key{"Р", "р"}, Key{"Й", "й"},
          Key{}, Key{"Ф", "ф"}, Key{"Э", "э"}, Key{"Х", "х"}, Key{"Ы", "ы"}, Key{"Ю", "ю"},
             Key{"Б", "б"}, Key{"М", "м"}, Key{"П", "п"}, Key{"Г", "г"}, Key{"Ж", "ж"}, Key{"Щ", "щ"},
-         Key{"DEL", "", false}, Key{"BSPC", "", false}, Key{"RET", "", false},
-            Key{"TAB", "", false}, Key{" ", "", false}, Key{"ESC", "", false}
+         Key{"DEL", ""}, Key{"BSPC", "\u007F"}, Key{"RET", "\r"},
+            Key{"TAB", "\t"}, Key{"SPC", " "}, Key{"ESC", "\u001B"}
         },
         { // Navigation
          Key{}, Key{"ESC", "q"}, Key{"CAPS", "w"}, Key{"LANG", "f"}, Key{}, Key{"C^B", "b"},
@@ -91,7 +91,7 @@ Model::Model(QObject *parent)
          Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
             Key{}, Key{"CWRD", "h"}, Key{"RET", ","}, Key{"MENU", "."}, Key{}, Key{},
          Key{}, Key{"(O)", "", false}, Key{},
-            Key{"TAB", "", false}, Key{" ", "", false}, Key{}
+            Key{"TAB", "\t"}, Key{"SPC", " "}, Key{}
         },
         { // Number
          Key{}, Key{"[/{", "q"}, Key{"7/(", "w"}, Key{"8/*", "f"}, Key{"9/)", "p"}, Key{"]/}", "b"},
