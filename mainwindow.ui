@@ -121,6 +121,9 @@
       </item>
       <item>
        <layout class="QGridLayout" name="gridLayout">
+        <property name="spacing">
+         <number>10</number>
+        </property>
         <item row="3" column="5">
          <widget class="KeyLabel" name="r3c6">
           <property name="minimumSize">
