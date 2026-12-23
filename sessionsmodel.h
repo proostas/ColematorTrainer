@@ -2,6 +2,7 @@
 #define SESSIONSMODEL_H
 
 #include <QAbstractTableModel>
+#include <QSortFilterProxyModel>
 #include <QString>
 #include <vector>
 #include "storage.h"
@@ -18,6 +19,9 @@ class SessionsModel : public QAbstractTableModel {
     Q_OBJECT
 
 public:
+    enum Data {
+        LayerIndex = Qt::UserRole
+    };
     explicit SessionsModel(QObject *parent = nullptr);
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
@@ -28,6 +32,20 @@ public:
 
 private:
     std::vector<Session> m_data;
+};
+
+class SessionsProxyModel : public QSortFilterProxyModel {
+    Q_OBJECT
+
+public:
+    explicit SessionsProxyModel(QObject *parent = nullptr);
+    void setLayer(int layer);
+
+protected:
+    bool filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const;
+
+private:
+    int m_layer;
 };
 
 #endif // SESSIONSMODEL_H

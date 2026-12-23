@@ -31,63 +31,7 @@
        </spacer>
       </item>
       <item>
-       <widget class="QComboBox" name="layer">
-        <item>
-         <property name="text">
-          <string>English</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Russian</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Navigation</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Number</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Symbol</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Function</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Function2</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Mouse</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Button</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Media</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Bluetooth</string>
-         </property>
-        </item>
-       </widget>
+       <widget class="LayerSelector" name="layer"/>
       </item>
       <item>
        <spacer name="horizontalSpacer_2">
@@ -1388,6 +1332,11 @@
    <class>KeyLabel</class>
    <extends>QLabel</extends>
    <header location="global">keylabel.h</header>
+  </customwidget>
+  <customwidget>
+   <class>LayerSelector</class>
+   <extends>QComboBox</extends>
+   <header location="global">layerselector.h</header>
   </customwidget>
  </customwidgets>
  <resources/>

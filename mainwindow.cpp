@@ -32,14 +32,14 @@ MainWindow::MainWindow(QWidget *parent)
         connect(vk, &KeyLabel::doubleClicked, this, &MainWindow::onKeyLabelDoubleClicked);
     }
 
-    showLayerStatusBarInfo(ui->layer->currentIndex());
+    showLayerStatusBarInfo(ui->layer->currentLayer());
 
-    m_model.setCurrentLayerIndex(static_cast<Model::Layer>(ui->layer->currentIndex()));
+    m_model.setCurrentLayerIndex(static_cast<Model::Layer>(ui->layer->currentLayer()));
     reset();
 
-    connect(ui->layer, &QComboBox::activated, this, [this](int index){
-        showLayerStatusBarInfo(index);
-        m_model.setCurrentLayerIndex(static_cast<Model::Layer>(index));
+    connect(ui->layer, &LayerSelector::layerActivated, this, [this](int layer){
+        showLayerStatusBarInfo(layer);
+        m_model.setCurrentLayerIndex(static_cast<Model::Layer>(layer));
         reset();
     });
 

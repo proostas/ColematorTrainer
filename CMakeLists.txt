@@ -16,6 +16,7 @@ qt_add_executable(ColematorTrainer
     storage.h storage.cpp
     sessionsmodel.h sessionsmodel.cpp
     sessionsdialog.h sessionsdialog.cpp
+    layerselector.h layerselector.cpp
 )
 
 target_include_directories(ColematorTrainer PRIVATE
