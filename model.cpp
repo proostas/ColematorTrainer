@@ -143,6 +143,16 @@ Model::Model(QObject *parent)
          Key{}, Key{}, Key{"(O)", "", false},
             Key{"RCLK", "\t"}, Key{"LCLK", " "}, Key{"MCLK", "\u001B"}
         },
+        { // Button
+         Key{"REDO1", "ё"}, Key{"ESC", "ц"}, Key{"CUT", "ь"}, Key{"COPY", "я"}, Key{"PASTE", ","}, Key{"UNDO", "."},
+            Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
+         Key{"REDO2", "Ь"}, Key{"GUI", "у"}, Key{"ALT", "и"}, Key{"SHFT", "е"}, Key{"CTRL", "о"}, Key{"UTOG", "а"},
+            Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
+         Key{}, Key{}, Key{}, Key{}, Key{"DEL", "ы"}, Key{"ALL", "ю"},
+            Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
+         Key{"MCLK", ""}, Key{"LCLK", "\u007F"}, Key{"RCLK", "\r"},
+            Key{}, Key{}, Key{}
+        },
     }},
     currentLayerIndex{UnknownLayer},
     currentKeyIndex{-1},

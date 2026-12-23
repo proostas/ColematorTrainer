@@ -43,7 +43,8 @@ public:
         Symbol,
         Function,
         Function2,
-        Mouse
+        Mouse,
+        Button
     };
     Q_ENUM(Layer)
 
@@ -66,7 +67,7 @@ public:
     std::pair<int, QStringList> countMistakes() const;
     void logResults();
 
-    std::array<std::array<Key, 42>, 8> data;
+    std::array<std::array<Key, 42>, 9> data;
     Layer currentLayerIndex;
     int currentKeyIndex;
     std::vector<int> available;
