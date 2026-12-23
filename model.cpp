@@ -153,6 +153,16 @@ Model::Model(QObject *parent)
          Key{"MCLK", ""}, Key{"LCLK", "\u007F"}, Key{"RCLK", "\r"},
             Key{}, Key{}, Key{}
         },
+        { // Media
+         Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
+            Key{"STOP", "j"}, Key{"P/P", "l"}, Key{"VOL+", "u"}, Key{}, Key{}, Key{},
+         Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
+            Key{}, Key{"<<", "n"}, Key{"VOL-", "e"}, Key{">>", "i"}, Key{"LOCK", "o"}, Key{},
+         Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
+            Key{}, Key{}, Key{"MUTE", ","}, Key{}, Key{}, Key{},
+         Key{"(O)", "", false}, Key{}, Key{},
+            Key{}, Key{"KRPT", " "}, Key{}
+        },
     }},
     currentLayerIndex{UnknownLayer},
     currentKeyIndex{-1},

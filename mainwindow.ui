@@ -77,6 +77,11 @@
           <string>Button</string>
          </property>
         </item>
+        <item>
+         <property name="text">
+          <string>Media</string>
+         </property>
+        </item>
        </widget>
       </item>
       <item>
