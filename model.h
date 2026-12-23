@@ -45,7 +45,8 @@ public:
         Function2,
         Mouse,
         Button,
-        Media
+        Media,
+        Bluetooth
     };
     Q_ENUM(Layer)
 
@@ -68,7 +69,7 @@ public:
     std::pair<int, QStringList> countMistakes() const;
     void logResults();
 
-    std::array<std::array<Key, 42>, 10> data;
+    std::array<std::array<Key, 42>, 11> data;
     Layer currentLayerIndex;
     int currentKeyIndex;
     std::vector<int> available;

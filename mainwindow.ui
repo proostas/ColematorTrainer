@@ -82,6 +82,11 @@
           <string>Media</string>
          </property>
         </item>
+        <item>
+         <property name="text">
+          <string>Bluetooth</string>
+         </property>
+        </item>
        </widget>
       </item>
       <item>

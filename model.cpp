@@ -163,6 +163,16 @@ Model::Model(QObject *parent)
          Key{"(O)", "", false}, Key{}, Key{},
             Key{}, Key{"KRPT", " "}, Key{}
         },
+        { // Bluetooth
+         Key{}, Key{}, Key{}, Key{"BLE", "f"}, Key{"USB", "p"}, Key{},
+            Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
+         Key{}, Key{"BT0", "a"}, Key{"BT1", "r"}, Key{"BT2", "s"}, Key{"BT3", "t"}, Key{"BT4", "g"},
+            Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
+         Key{}, Key{"DC0", "z"}, Key{"DC1", "x"}, Key{"DC2", "c"}, Key{"DC3", "d"}, Key{"DC4", "v"},
+            Key{}, Key{}, Key{}, Key{}, Key{}, Key{},
+         Key{}, Key{}, Key{},
+            Key{"(O)", "", false}, Key{"(O)", "", false}, Key{}
+        },
     }},
     currentLayerIndex{UnknownLayer},
     currentKeyIndex{-1},
@@ -217,6 +227,8 @@ QString Model::requiredPhysicalLayout(Layer layer)
     case Symbol:
     case Function:
     case Function2:
+    case Media:
+    case Bluetooth:
         return "English";
     default:
         return "Russian";
