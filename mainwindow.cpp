@@ -159,6 +159,9 @@ void MainWindow::next()
 
 void MainWindow::onKeyLabelDoubleClicked()
 {
+    if (!m_model.isRunning())
+        return;
+
     auto it = std::find(m_map.begin(), m_map.end(), sender());
     if (it == m_map.end())
         return;
