@@ -29,6 +29,7 @@ public:
     QDateTime lastPracticed(int layerIndex);
 
     std::vector<Session> allSessions();
+    std::vector<Session> layerSessions(int layer_index);
 private:
     QSqlDatabase m_db;
     QString m_connectionName;

@@ -152,3 +152,46 @@ std::vector<Session> Storage::allSessions()
     }
     return sessions;
 }
+
+std::vector<Session> Storage::layerSessions(int layer_index)
+{
+    std::vector<Session> sessions;
+    QSqlQuery query(m_db);
+
+    query.prepare(R"(
+        SELECT id, timestamp, layer_index, elapsed_ms, mistakes, wrong_symbols
+        FROM sessions
+        WHERE layer_index = :layer_index
+    )");
+
+    query.bindValue(":layer_index", layer_index);
+    if (!query.exec()) {
+        qWarning() << "Failed to select layer sessions:" << query.lastError().text();
+        return sessions;
+    }
+
+    while (query.next()) {
+        Session session;
+        session.id = query.value(0).toInt();
+        session.timestamp = QDateTime::fromMSecsSinceEpoch(query.value(1).toLongLong());
+        session.layerIndex = query.value(2).toInt();
+        session.elapsedMs = query.value(3).toLongLong();
+        session.mistakes = query.value(4).toInt();
+
+        QJsonParseError error;
+        QJsonDocument doc = QJsonDocument::fromJson(query.value(5).toString().toUtf8(), &error);
+        QStringList wrongSymbols;
+        if (error.error == QJsonParseError::NoError && doc.isArray()) {
+            QJsonArray const array = doc.array();
+            wrongSymbols.reserve(array.size());
+
+            for (const QJsonValue &val : array) {
+                wrongSymbols.append(val.toString());
+            }
+        }
+        session.wrongSymbols = wrongSymbols;
+
+        sessions.push_back(session);
+    }
+    return sessions;
+}

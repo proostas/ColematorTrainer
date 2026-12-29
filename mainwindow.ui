@@ -1304,6 +1304,7 @@
     <property name="title">
      <string>Sessions</string>
     </property>
+    <addaction name="actionShowChart"/>
     <addaction name="actionShowSessions"/>
     <addaction name="actionShowLog"/>
    </widget>
@@ -1324,6 +1325,11 @@
   <action name="actionShowSessions">
    <property name="text">
     <string>Show sessions</string>
+   </property>
+  </action>
+  <action name="actionShowChart">
+   <property name="text">
+    <string>Show chart</string>
    </property>
   </action>
  </widget>

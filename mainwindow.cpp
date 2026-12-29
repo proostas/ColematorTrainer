@@ -7,6 +7,7 @@
 #include <QUrl>
 #include <QFileInfo>
 #include "sessionsdialog.h"
+#include "chartdialog.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -57,6 +58,10 @@ MainWindow::MainWindow(QWidget *parent)
     });
     connect(ui->actionShowSessions, &QAction::triggered, this, [this]{
         SessionsDialog dialog(m_storage.allSessions(), this);
+        dialog.exec();
+    });
+    connect(ui->actionShowChart, &QAction::triggered, this, [this]{
+        ChartDialog dialog(m_storage, this);
         dialog.exec();
     });
 }

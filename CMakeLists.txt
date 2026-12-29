@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.19)
 project(ColematorTrainer LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Sql)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Sql Charts)
 
 qt_standard_project_setup()
 
@@ -17,6 +17,7 @@ qt_add_executable(ColematorTrainer
     sessionsmodel.h sessionsmodel.cpp
     sessionsdialog.h sessionsdialog.cpp
     layerselector.h layerselector.cpp
+    chartdialog.h chartdialog.cpp
 )
 
 target_include_directories(ColematorTrainer PRIVATE
@@ -28,6 +29,7 @@ target_link_libraries(ColematorTrainer
         Qt::Core
         Qt::Widgets
         Qt::Sql
+        Qt::Charts
 )
 
 include(GNUInstallDirs)
