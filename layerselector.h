@@ -9,6 +9,7 @@ class LayerSelector : public QComboBox
 public:
     LayerSelector(QWidget *parent = nullptr, bool includingAll = false);
     int currentLayer() const;
+    void setCurrentLayer(int index);
 
 signals:
     void layerActivated(int layer);

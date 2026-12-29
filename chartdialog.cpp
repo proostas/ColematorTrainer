@@ -2,7 +2,6 @@
 #include <QDateTime>
 #include <QChart>
 #include <QChartView>
-#include "layerselector.h"
 #include <QPushButton>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
@@ -12,6 +11,7 @@
 ChartDialog::ChartDialog(Storage &storage, QWidget *parent)
     : QDialog{parent}
     , m_storage{storage}
+    , m_layerSelector{new LayerSelector{this}}
     , m_timeAxis{new QDateTimeAxis{}}
     , m_elapsedAxis{new QValueAxis{}}
     , m_mistakesAxis{new QValueAxis{}}
@@ -70,8 +70,7 @@ ChartDialog::ChartDialog(Storage &storage, QWidget *parent)
 
     m_chartView->setRenderHint(QPainter::Antialiasing);
 
-    auto *layerSelector = new LayerSelector{this};
-    connect(layerSelector, &LayerSelector::layerActivated, this, &ChartDialog::updateChart);
+    connect(m_layerSelector, &LayerSelector::layerActivated, this, &ChartDialog::updateChart);
 
     auto *button = new QPushButton("OK", this);
     connect(button, &QPushButton::clicked, this, [this]{
@@ -80,7 +79,7 @@ ChartDialog::ChartDialog(Storage &storage, QWidget *parent)
 
     auto *topLayout = new QHBoxLayout();
     topLayout->addStretch();
-    topLayout->addWidget(layerSelector);
+    topLayout->addWidget(m_layerSelector);
     topLayout->addStretch();
 
     auto *bottomLayout = new QHBoxLayout();
@@ -98,7 +97,13 @@ ChartDialog::ChartDialog(Storage &storage, QWidget *parent)
 
     resize(600, 400);
 
-    updateChart(layerSelector->currentLayer());
+    updateChart(m_layerSelector->currentLayer());
+}
+
+void ChartDialog::setLayer(int layer)
+{
+    m_layerSelector->setCurrentLayer(layer);
+    updateChart(m_layerSelector->currentLayer());
 }
 
 void ChartDialog::updateChart(int layer)

@@ -62,6 +62,7 @@ MainWindow::MainWindow(QWidget *parent)
     });
     connect(ui->actionShowChart, &QAction::triggered, this, [this]{
         ChartDialog dialog(m_storage, this);
+        dialog.setLayer(ui->layer->currentLayer());
         dialog.exec();
     });
 }

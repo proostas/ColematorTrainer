@@ -35,3 +35,11 @@ int LayerSelector::currentLayer() const
 
     return index;
 }
+
+void LayerSelector::setCurrentLayer(int index)
+{
+    if (m_includingAll)
+        index++;
+
+    setCurrentIndex(index);
+}
