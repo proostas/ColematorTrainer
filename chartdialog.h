@@ -7,6 +7,8 @@
 #include <QLineSeries>
 #include <QChart>
 #include <QChartView>
+#include <QComboBox>
+#include <QDateTime>
 #include "storage.h"
 #include "layerselector.h"
 
@@ -14,6 +16,12 @@ class ChartDialog : public QDialog
 {
     Q_OBJECT
 public:
+    enum Period {
+        TwoWeeks,
+        FourWeeks,
+        EightWeeks,
+        OneYear
+    };
     ChartDialog(Storage &storage, QWidget *parent = nullptr);
     void setLayer(int layer);
 
@@ -22,7 +30,9 @@ private slots:
 
 private:
     Storage &m_storage;
+    QDateTime m_startDate;
     LayerSelector *m_layerSelector;
+    QComboBox *m_periodSelector;
     QDateTimeAxis *m_timeAxis;
     QValueAxis *m_elapsedAxis;
     QValueAxis *m_mistakesAxis;

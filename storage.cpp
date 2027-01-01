@@ -153,7 +153,7 @@ std::vector<Session> Storage::allSessions()
     return sessions;
 }
 
-std::vector<Session> Storage::layerSessions(int layer_index)
+std::vector<Session> Storage::layerSessionsAfter(int layer_index, QDateTime timestamp)
 {
     std::vector<Session> sessions;
     QSqlQuery query(m_db);
@@ -161,10 +161,11 @@ std::vector<Session> Storage::layerSessions(int layer_index)
     query.prepare(R"(
         SELECT id, timestamp, layer_index, elapsed_ms, mistakes, wrong_symbols
         FROM sessions
-        WHERE layer_index = :layer_index
+        WHERE layer_index = :layer_index AND timestamp >= :timestamp
     )");
 
     query.bindValue(":layer_index", layer_index);
+    query.bindValue(":timestamp", timestamp.toMSecsSinceEpoch());
     if (!query.exec()) {
         qWarning() << "Failed to select layer sessions:" << query.lastError().text();
         return sessions;

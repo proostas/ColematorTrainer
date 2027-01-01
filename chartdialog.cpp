@@ -11,7 +11,9 @@
 ChartDialog::ChartDialog(Storage &storage, QWidget *parent)
     : QDialog{parent}
     , m_storage{storage}
+    , m_startDate{}
     , m_layerSelector{new LayerSelector{this}}
+    , m_periodSelector{new QComboBox{this}}
     , m_timeAxis{new QDateTimeAxis{}}
     , m_elapsedAxis{new QValueAxis{}}
     , m_mistakesAxis{new QValueAxis{}}
@@ -22,7 +24,7 @@ ChartDialog::ChartDialog(Storage &storage, QWidget *parent)
 {
     bool isDark = QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark;
 
-    QDateTime startDate = QDateTime::currentDateTime().addDays(-14);
+    m_startDate = QDateTime::currentDateTime().addDays(-14);
     QDateTime endDate = QDateTime::currentDateTime();
 
     m_elapsedSeries->setName("Elapsed");
@@ -43,8 +45,8 @@ ChartDialog::ChartDialog(Storage &storage, QWidget *parent)
 
     m_timeAxis->setTitleText("Date");
     m_timeAxis->setFormat("dd");
-    m_timeAxis->setRange(startDate, endDate);
-    m_timeAxis->setTickCount(startDate.daysTo(endDate) + 1);
+    m_timeAxis->setRange(m_startDate, endDate);
+    m_timeAxis->setTickCount(m_startDate.daysTo(endDate) + 1);
     m_chart->addAxis(m_timeAxis, Qt::AlignBottom);
 
     m_elapsedAxis->setTitleText("Elapsed");
@@ -72,6 +74,36 @@ ChartDialog::ChartDialog(Storage &storage, QWidget *parent)
 
     connect(m_layerSelector, &LayerSelector::layerActivated, this, &ChartDialog::updateChart);
 
+    m_periodSelector->addItems(QStringList{} << "Two weeks" << "Four weeks" << "Eight weeks" << "One year");
+    connect(m_periodSelector, &QComboBox::activated, this, [this](int index){
+        QDateTime endDate = QDateTime::currentDateTime();
+        switch (index) {
+        case TwoWeeks:
+            m_startDate = endDate.addDays(-14);
+            m_timeAxis->setTickCount(m_startDate.daysTo(endDate) + 1);
+            m_timeAxis->setFormat("dd");
+            break;
+        case FourWeeks:
+            m_startDate = endDate.addDays(-14*2);
+            m_timeAxis->setTickCount(m_startDate.daysTo(endDate)/2 + 1);
+            m_timeAxis->setFormat("dd");
+            break;
+        case EightWeeks:
+            m_startDate = endDate.addDays(-14*4);
+            m_timeAxis->setTickCount(m_startDate.daysTo(endDate)/4 + 1);
+            m_timeAxis->setFormat("dd");
+            break;
+        case OneYear:
+            m_startDate = endDate.addYears(-1);
+            m_timeAxis->setTickCount(13);
+            m_timeAxis->setFormat("MMM d");
+            break;
+        }
+        m_timeAxis->setRange(m_startDate, endDate);
+
+        updateChart(m_layerSelector->currentLayer());
+    });
+
     auto *button = new QPushButton("OK", this);
     connect(button, &QPushButton::clicked, this, [this]{
         close();
@@ -80,6 +112,7 @@ ChartDialog::ChartDialog(Storage &storage, QWidget *parent)
     auto *topLayout = new QHBoxLayout();
     topLayout->addStretch();
     topLayout->addWidget(m_layerSelector);
+    topLayout->addWidget(m_periodSelector);
     topLayout->addStretch();
 
     auto *bottomLayout = new QHBoxLayout();
@@ -95,7 +128,7 @@ ChartDialog::ChartDialog(Storage &storage, QWidget *parent)
 
     setLayout(mainLayout);
 
-    resize(600, 400);
+    resize(700, 400);
 
     updateChart(m_layerSelector->currentLayer());
 }
@@ -113,7 +146,7 @@ void ChartDialog::updateChart(int layer)
     double elapsedMax{};
     QList<QPointF> elapsedPoints;
     QList<QPointF> mistakePoints;
-    for (auto &session : m_storage.layerSessions(layer)) {
+    for (auto &session : m_storage.layerSessionsAfter(layer, m_startDate.addDays(-1))) {
         auto timestamp = session.timestamp.toMSecsSinceEpoch();
         auto elapsed = session.elapsedMs/1000.0;
         elapsedPoints.append(QPointF(timestamp, elapsed));
